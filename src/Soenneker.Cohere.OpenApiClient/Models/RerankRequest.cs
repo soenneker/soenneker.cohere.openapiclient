@@ -48,7 +48,7 @@ namespace Soenneker.Cohere.OpenApiClient.Models
         /// <summary>The maximum number of chunks to produce internally from a document</summary>
         public int? MaxChunksPerDoc { get => _explicitNullValueMaxChunksPerDoc; set { _explicitNullValueMaxChunksPerDoc = value; AdditionalData?.Remove("max_chunks_per_doc"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_chunks_per_doc"); else _explicitNullProperties?.Remove("max_chunks_per_doc"); } }
         private int? _explicitNullValueMaxChunksPerDoc = default!;
-        /// <summary>The identifier of the model to use, eg `rerank-v3.5`.</summary>
+        /// <summary>The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }

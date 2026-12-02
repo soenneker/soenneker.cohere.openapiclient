@@ -21404,7 +21404,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "ID of the embedding model.\n\nAvailable models and corresponding embedding dimensions:\n\n- \u0060embed-english-v3.0\u0060 : 1024\n- \u0060embed-multilingual-v3.0\u0060 : 1024\n- \u0060embed-english-light-v3.0\u0060 : 384\n- \u0060embed-multilingual-light-v3.0\u0060 : 384\n",
+            "description": "ID of one of the available [Embedding models](https://docs.cohere.com/docs/cohere-embed).\n",
             "x-fern-audiences": [
               "public"
             ]
@@ -21515,7 +21515,7 @@
             ]
           }
         },
-        "description": "When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for Rerank v5 and newer models.",
+        "description": "When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for [Rerank v5](https://docs.cohere.com/docs/rerank) and newer models.",
         "x-fern-audiences": [
           "public"
         ],
@@ -24855,7 +24855,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "The name of a compatible Cohere parse model."
+            "description": "The name of a compatible [Cohere Parse model](https://docs.cohere.com/docs/parse)."
           },
           "document": {
             "description": "Document to parse. Currently only \u0060image_url\u0060 documents are supported.\n",
@@ -24885,7 +24885,7 @@
           },
           "model": {
             "type": "string",
-            "description": "The identifier of the model to generate with. Currently available models are \u0060command\u0060 (default), \u0060command-nightly\u0060 (experimental), \u0060command-light\u0060, and \u0060command-light-nightly\u0060 (experimental).\nSmaller, \u0022light\u0022 models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.",
+            "description": "The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).\nSmaller, \u0022light\u0022 models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.",
             "writeOnly": true,
             "x-fern-audiences": [
               "public"
@@ -25182,7 +25182,7 @@
           },
           "output_dimension": {
             "type": "integer",
-            "description": "The number of dimensions of the output embedding. This is only available for \u0060embed-v4\u0060 and newer models.\nFor supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.",
+            "description": "The number of dimensions of the output embedding. This is only available for [\u0060embed-v4\u0060](https://docs.cohere.com/docs/cohere-embed) and newer models.\nFor supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.",
             "x-fern-audiences": [
               "public"
             ]
@@ -25230,7 +25230,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "ID of the model to use.",
+            "description": "ID of one of the available [Cohere Transcribe models](https://docs.cohere.com/docs/transcribe).",
             "x-fern-audiences": [
               "public"
             ]
@@ -25291,7 +25291,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "The identifier of the model to use, eg \u0060rerank-v3.5\u0060.",
+            "description": "The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).",
             "x-fern-audiences": [
               "public"
             ]
@@ -25366,7 +25366,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "The identifier of the model to use, eg \u0060rerank-v5.0-pro\u0060.",
+            "description": "The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).",
             "x-fern-audiences": [
               "public"
             ]
@@ -25404,7 +25404,7 @@
             ]
           },
           "relevant_spans": {
-            "description": "When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for Rerank v5 and newer models.",
+            "description": "When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for [Rerank v5](https://docs.cohere.com/docs/rerank) and newer models.",
             "x-fern-audiences": [
               "public"
             ],
@@ -25574,7 +25574,7 @@
           },
           "model": {
             "type": "string",
-            "description": "The identifier of the model to generate the summary with. Currently available models are \u0060command\u0060 (default), \u0060command-nightly\u0060 (experimental), \u0060command-light\u0060, and \u0060command-light-nightly\u0060 (experimental). Smaller, \u0022light\u0022 models are faster, while larger models will perform better.",
+            "description": "The identifier of the model to generate the summary with. See the available [Cohere models](https://docs.cohere.com/docs/models). Smaller, \u0022light\u0022 models are faster, while larger models will perform better.",
             "writeOnly": true,
             "x-fern-audiences": [
               "public"
@@ -26961,7 +26961,7 @@
           "OFF"
         ],
         "type": "string",
-        "description": "Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to \u0060CONTEXTUAL\u0060.\nWhen \u0060OFF\u0060 is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with \u0060tools\u0060 and \u0060documents\u0060 parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R\u002B 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: \u0060command-r7b-12-2024\u0060 and newer models only support \u0060\u0022CONTEXTUAL\u0022\u0060 and \u0060\u0022STRICT\u0022\u0060 modes.\n",
+        "description": "Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to \u0060CONTEXTUAL\u0060.\nWhen \u0060OFF\u0060 is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with \u0060tools\u0060 and \u0060documents\u0060 parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R\u002B 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: [\u0060command-r7b-12-2024\u0060](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support \u0060\u0022CONTEXTUAL\u0022\u0060 and \u0060\u0022STRICT\u0022\u0060 modes.\n",
         "x-fern-audiences": [
           "public"
         ],
@@ -27107,7 +27107,7 @@
           "NONE"
         ],
         "type": "string",
-        "description": "Used to select the [safety instruction](https://docs.cohere.com/docs/safety-modes) inserted into the prompt. Defaults to \u0060CONTEXTUAL\u0060.\nWhen \u0060NONE\u0060 is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with \u0060tools\u0060, \u0060tool_results\u0060 and \u0060documents\u0060 parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R\u002B 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: \u0060command-r7b-12-2024\u0060 and newer models only support \u0060\u0022CONTEXTUAL\u0022\u0060 and \u0060\u0022STRICT\u0022\u0060 modes.\n\nCompatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments\n",
+        "description": "Used to select the [safety instruction](https://docs.cohere.com/docs/safety-modes) inserted into the prompt. Defaults to \u0060CONTEXTUAL\u0060.\nWhen \u0060NONE\u0060 is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with \u0060tools\u0060, \u0060tool_results\u0060 and \u0060documents\u0060 parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R\u002B 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: [\u0060command-r7b-12-2024\u0060](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support \u0060\u0022CONTEXTUAL\u0022\u0060 and \u0060\u0022STRICT\u0022\u0060 modes.\n\nCompatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments\n",
         "x-fern-audiences": [
           "public"
         ],
@@ -27138,7 +27138,7 @@
           "OFF"
         ],
         "type": "string",
-        "description": "Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to \u0060CONTEXTUAL\u0060.\nWhen \u0060OFF\u0060 is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with \u0060tools\u0060 and \u0060documents\u0060 parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R\u002B 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: \u0060command-r7b-12-2024\u0060 and newer models only support \u0060\u0022CONTEXTUAL\u0022\u0060 and \u0060\u0022STRICT\u0022\u0060 modes.\n",
+        "description": "Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to \u0060CONTEXTUAL\u0060.\nWhen \u0060OFF\u0060 is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with \u0060tools\u0060 and \u0060documents\u0060 parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R\u002B 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: [\u0060command-r7b-12-2024\u0060](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support \u0060\u0022CONTEXTUAL\u0022\u0060 and \u0060\u0022STRICT\u0022\u0060 modes.\n",
         "x-fern-audiences": [
           "public"
         ],

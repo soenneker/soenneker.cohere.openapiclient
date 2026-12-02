@@ -48,7 +48,7 @@ namespace Soenneker.Cohere.OpenApiClient.Models
         /// <summary>Defaults to `4096`. Long documents will be automatically truncated to the specified number of tokens.</summary>
         public int? MaxTokensPerDoc { get => _explicitNullValueMaxTokensPerDoc; set { _explicitNullValueMaxTokensPerDoc = value; AdditionalData?.Remove("max_tokens_per_doc"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_tokens_per_doc"); else _explicitNullProperties?.Remove("max_tokens_per_doc"); } }
         private int? _explicitNullValueMaxTokensPerDoc = default!;
-        /// <summary>The identifier of the model to use, eg `rerank-v5.0-pro`.</summary>
+        /// <summary>The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
@@ -71,7 +71,7 @@ namespace Soenneker.Cohere.OpenApiClient.Models
         public string Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; AdditionalData?.Remove("query"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }
         private string _explicitNullValueQuery = default!;
 #endif
-        /// <summary>When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for Rerank v5 and newer models.</summary>
+        /// <summary>When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for [Rerank v5](https://docs.cohere.com/docs/rerank) and newer models.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Cohere.OpenApiClient.Models.RerankRelevantSpans? RelevantSpans { get => _explicitNullValueRelevantSpans; set { _explicitNullValueRelevantSpans = value; AdditionalData?.Remove("relevant_spans"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relevant_spans"); else _explicitNullProperties?.Remove("relevant_spans"); } }

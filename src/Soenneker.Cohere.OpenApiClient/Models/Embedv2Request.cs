@@ -87,7 +87,7 @@ namespace Soenneker.Cohere.OpenApiClient.Models
         public string Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
         private string _explicitNullValueModel = default!;
 #endif
-        /// <summary>The number of dimensions of the output embedding. This is only available for `embed-v4` and newer models.For supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.</summary>
+        /// <summary>The number of dimensions of the output embedding. This is only available for [`embed-v4`](https://docs.cohere.com/docs/cohere-embed) and newer models.For supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.</summary>
         public int? OutputDimension { get => _explicitNullValueOutputDimension; set { _explicitNullValueOutputDimension = value; AdditionalData?.Remove("output_dimension"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_dimension"); else _explicitNullProperties?.Remove("output_dimension"); } }
         private int? _explicitNullValueOutputDimension = default!;
         /// <summary>Controls how early the request is handled. Lower numbers indicate higher priority (default: 0, the highest). When the system is under load, higher-priority requests are processed first and are the least likely to be dropped.</summary>

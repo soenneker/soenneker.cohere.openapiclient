@@ -54,7 +54,7 @@ namespace Soenneker.Cohere.OpenApiClient.Models
         /// <summary>One of `short`, `medium`, `long`, or `auto` defaults to `auto`. Indicates the approximate length of the summary. If `auto` is selected, the best option will be picked based on the input text.</summary>
         public global::Soenneker.Cohere.OpenApiClient.Models.SummarizeRequestLength? Length { get => _explicitNullValueLength; set { _explicitNullValueLength = value; AdditionalData?.Remove("length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("length"); else _explicitNullProperties?.Remove("length"); } }
         private global::Soenneker.Cohere.OpenApiClient.Models.SummarizeRequestLength? _explicitNullValueLength = default!;
-        /// <summary>The identifier of the model to generate the summary with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental). Smaller, &quot;light&quot; models are faster, while larger models will perform better.</summary>
+        /// <summary>The identifier of the model to generate the summary with. See the available [Cohere models](https://docs.cohere.com/docs/models). Smaller, &quot;light&quot; models are faster, while larger models will perform better.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }

@@ -11851,32 +11851,32 @@
               {
                 "sdk": "go",
                 "name": "Cohere Go SDK",
-                "code": "//go:build ignore\n// \u002Bbuild ignore\n\npackage main\n\nimport (\n  \u0022context\u0022\n  \u0022log\u0022\n  \u0022os\u0022\n\n  audio \u0022github.com/cohere-ai/cohere-go/v2/audio\u0022\n  client \u0022github.com/cohere-ai/cohere-go/v2/client\u0022\n)\n\nfunc main() {\n  co := client.NewClient(client.WithToken(os.Getenv(\u0022CO_API_KEY\u0022)))\n\n  file, err := os.Open(\u0022./sample.wav\u0022)\n  if err != nil {\n    log.Fatal(err)\n  }\n  defer file.Close()\n\n  transcription, err := co.Audio.Transcriptions.Create(\n    context.TODO(),\n    \u0026audio.CreateTranscriptionsRequest{\n      File:     file,\n      Model:    \u0022cohere-transcribe-03-2026\u0022,\n      Language: \u0022en\u0022,\n    },\n  )\n  if err != nil {\n    log.Fatal(err)\n  }\n\n  log.Printf(\u0022%\u002Bv\u0022, transcription)\n}\n"
+                "code": "//go:build ignore\n// \u002Bbuild ignore\n\npackage main\n\nimport (\n  \u0022context\u0022\n  \u0022log\u0022\n  \u0022os\u0022\n\n  audio \u0022github.com/cohere-ai/cohere-go/v2/audio\u0022\n  client \u0022github.com/cohere-ai/cohere-go/v2/client\u0022\n)\n\nfunc main() {\n  co := client.NewClient(client.WithToken(os.Getenv(\u0022CO_API_KEY\u0022)))\n\n  file, err := os.Open(\u0022./sample.wav\u0022)\n  if err != nil {\n    log.Fatal(err)\n  }\n  defer file.Close()\n\n  transcription, err := co.Audio.Transcriptions.Create(\n    context.TODO(),\n    \u0026audio.CreateTranscriptionsRequest{\n      File:     file,\n      Model:    \u0022cohere-transcribe-2.0\u0022,\n      Language: \u0022en\u0022,\n    },\n  )\n  if err != nil {\n    log.Fatal(err)\n  }\n\n  log.Printf(\u0022%\u002Bv\u0022, transcription)\n}\n"
               },
               {
                 "sdk": "python",
                 "name": "Sync",
-                "code": "import cohere\n\nco = cohere.ClientV2()\n\ntranscription = co.audio.transcriptions.create(\n    model=\u0022cohere-transcribe-03-2026\u0022,\n    language=\u0022en\u0022,\n    file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n)\n\nprint(transcription)\n"
+                "code": "import cohere\n\nco = cohere.ClientV2()\n\ntranscription = co.audio.transcriptions.create(\n    model=\u0022cohere-transcribe-2.0\u0022,\n    language=\u0022en\u0022,\n    file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n)\n\nprint(transcription)\n"
               },
               {
                 "sdk": "python",
                 "name": "Async",
-                "code": "import asyncio\nimport cohere\n\nco = cohere.AsyncClientV2()\n\n\nasync def main():\n    transcription = await co.audio.transcriptions.create(\n        model=\u0022cohere-transcribe-03-2026\u0022,\n        language=\u0022en\u0022,\n        file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n    )\n\n    print(transcription)\n\n\nasyncio.run(main())\n"
+                "code": "import asyncio\nimport cohere\n\nco = cohere.AsyncClientV2()\n\n\nasync def main():\n    transcription = await co.audio.transcriptions.create(\n        model=\u0022cohere-transcribe-2.0\u0022,\n        language=\u0022en\u0022,\n        file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n    )\n\n    print(transcription)\n\n\nasyncio.run(main())\n"
               },
               {
                 "sdk": "java",
                 "name": "Cohere java SDK",
-                "code": "/* (C)2024 */\nimport com.cohere.api.Cohere;\nimport com.cohere.api.resources.audio.transcriptions.requests.TranscriptionsCreateRequest;\nimport com.cohere.api.resources.audio.transcriptions.types.AudioTranscriptionsCreateResponse;\nimport java.io.File;\n\npublic class TranscriptionsPost {\n  public static void main(String[] args) {\n    Cohere cohere = Cohere.builder().clientName(\u0022snippet\u0022).build();\n\n    AudioTranscriptionsCreateResponse response =\n        cohere\n            .audio()\n            .transcriptions()\n            .create(\n                new File(\u0022./sample.wav\u0022),\n                TranscriptionsCreateRequest.builder()\n                    .model(\u0022cohere-transcribe-03-2026\u0022)\n                    .language(\u0022en\u0022)\n                    .build());\n\n    System.out.println(response);\n  }\n}\n"
+                "code": "/* (C)2024 */\nimport com.cohere.api.Cohere;\nimport com.cohere.api.resources.audio.transcriptions.requests.TranscriptionsCreateRequest;\nimport com.cohere.api.resources.audio.transcriptions.types.AudioTranscriptionsCreateResponse;\nimport java.io.File;\n\npublic class TranscriptionsPost {\n  public static void main(String[] args) {\n    Cohere cohere = Cohere.builder().clientName(\u0022snippet\u0022).build();\n\n    AudioTranscriptionsCreateResponse response =\n        cohere\n            .audio()\n            .transcriptions()\n            .create(\n                new File(\u0022./sample.wav\u0022),\n                TranscriptionsCreateRequest.builder()\n                    .model(\u0022cohere-transcribe-2.0\u0022)\n                    .language(\u0022en\u0022)\n                    .build());\n\n    System.out.println(response);\n  }\n}\n"
               },
               {
                 "sdk": "typescript",
                 "name": "Cohere TypeScript SDK",
-                "code": "import { CohereClientV2 } from \u0027cohere-ai\u0027;\nimport fs from \u0027fs\u0027;\n\nconst cohere = new CohereClientV2({});\n\n(async () =\u003E {\n  const fileBuffer = fs.readFileSync(\u0027./sample.wav\u0027);\n  const file = new File([fileBuffer], \u0027sample.wav\u0027);\n\n  const response = await cohere.audio.transcriptions.create(file, {\n    model: \u0027cohere-transcribe-03-2026\u0027,\n    language: \u0027en\u0027,\n  });\n\n  console.log(response.text);\n})();\n"
+                "code": "import { CohereClientV2 } from \u0027cohere-ai\u0027;\nimport fs from \u0027fs\u0027;\n\nconst cohere = new CohereClientV2({});\n\n(async () =\u003E {\n  const fileBuffer = fs.readFileSync(\u0027./sample.wav\u0027);\n  const file = new File([fileBuffer], \u0027sample.wav\u0027);\n\n  const response = await cohere.audio.transcriptions.create(file, {\n    model: \u0027cohere-transcribe-2.0\u0027,\n    language: \u0027en\u0027,\n  });\n\n  console.log(response.text);\n})();\n"
               },
               {
                 "sdk": "curl",
                 "name": "cURL",
-                "code": "curl --request POST \\\n  --url https://api.cohere.com/v2/audio/transcriptions \\\n  --header \u0022Authorization: Bearer $CO_API_KEY\u0022 \\\n  --form model=cohere-transcribe-03-2026 \\\n  --form language=en \\\n  --form file=@./sample.wav\n"
+                "code": "curl --request POST \\\n  --url https://api.cohere.com/v2/audio/transcriptions \\\n  --header \u0022Authorization: Bearer $CO_API_KEY\u0022 \\\n  --form model=cohere-transcribe-2.0 \\\n  --form language=en \\\n  --form file=@./sample.wav\n"
               }
             ]
           }

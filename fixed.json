@@ -11772,6 +11772,11 @@
             "multipart/form-data": {
               "schema": {
                 "$ref": "#/components/schemas/CreateTranscriptionFormDataRequest"
+              },
+              "encoding": {
+                "timestamp_granularities": {
+                  "explode": true
+                }
               }
             }
           },
@@ -11851,32 +11856,32 @@
               {
                 "sdk": "go",
                 "name": "Cohere Go SDK",
-                "code": "//go:build ignore\n// \u002Bbuild ignore\n\npackage main\n\nimport (\n  \u0022context\u0022\n  \u0022log\u0022\n  \u0022os\u0022\n\n  audio \u0022github.com/cohere-ai/cohere-go/v2/audio\u0022\n  client \u0022github.com/cohere-ai/cohere-go/v2/client\u0022\n)\n\nfunc main() {\n  co := client.NewClient(client.WithToken(os.Getenv(\u0022CO_API_KEY\u0022)))\n\n  file, err := os.Open(\u0022./sample.wav\u0022)\n  if err != nil {\n    log.Fatal(err)\n  }\n  defer file.Close()\n\n  transcription, err := co.Audio.Transcriptions.Create(\n    context.TODO(),\n    \u0026audio.CreateTranscriptionsRequest{\n      File:     file,\n      Model:    \u0022cohere-transcribe-2.0\u0022,\n      Language: \u0022en\u0022,\n    },\n  )\n  if err != nil {\n    log.Fatal(err)\n  }\n\n  log.Printf(\u0022%\u002Bv\u0022, transcription)\n}\n"
+                "code": "//go:build ignore\n// \u002Bbuild ignore\n\npackage main\n\nimport (\n  \u0022context\u0022\n  \u0022log\u0022\n  \u0022os\u0022\n\n  audio \u0022github.com/cohere-ai/cohere-go/v2/audio\u0022\n  client \u0022github.com/cohere-ai/cohere-go/v2/client\u0022\n)\n\nfunc main() {\n  co := client.NewClient(client.WithToken(os.Getenv(\u0022CO_API_KEY\u0022)))\n\n  file, err := os.Open(\u0022./sample.wav\u0022)\n  if err != nil {\n    log.Fatal(err)\n  }\n  defer file.Close()\n\n  transcription, err := co.Audio.Transcriptions.Create(\n    context.TODO(),\n    \u0026audio.CreateTranscriptionsRequest{\n      File:     file,\n      Model:    \u0022cohere-transcribe-2.0\u0022,\n      Language: \u0022auto\u0022,\n    },\n  )\n  if err != nil {\n    log.Fatal(err)\n  }\n\n  log.Printf(\u0022%\u002Bv\u0022, transcription)\n}\n"
               },
               {
                 "sdk": "python",
                 "name": "Sync",
-                "code": "import cohere\n\nco = cohere.ClientV2()\n\ntranscription = co.audio.transcriptions.create(\n    model=\u0022cohere-transcribe-2.0\u0022,\n    language=\u0022en\u0022,\n    file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n)\n\nprint(transcription)\n"
+                "code": "import cohere\n\nco = cohere.ClientV2()\n\ntranscription = co.audio.transcriptions.create(\n    model=\u0022cohere-transcribe-2.0\u0022,\n    language=\u0022auto\u0022,\n    file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n)\n\nprint(transcription)\n"
               },
               {
                 "sdk": "python",
                 "name": "Async",
-                "code": "import asyncio\nimport cohere\n\nco = cohere.AsyncClientV2()\n\n\nasync def main():\n    transcription = await co.audio.transcriptions.create(\n        model=\u0022cohere-transcribe-2.0\u0022,\n        language=\u0022en\u0022,\n        file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n    )\n\n    print(transcription)\n\n\nasyncio.run(main())\n"
+                "code": "import asyncio\nimport cohere\n\nco = cohere.AsyncClientV2()\n\n\nasync def main():\n    transcription = await co.audio.transcriptions.create(\n        model=\u0022cohere-transcribe-2.0\u0022,\n        language=\u0022auto\u0022,\n        file=open(\u0022./sample.wav\u0022, \u0022rb\u0022),\n    )\n\n    print(transcription)\n\n\nasyncio.run(main())\n"
               },
               {
                 "sdk": "java",
                 "name": "Cohere java SDK",
-                "code": "/* (C)2024 */\nimport com.cohere.api.Cohere;\nimport com.cohere.api.resources.audio.transcriptions.requests.TranscriptionsCreateRequest;\nimport com.cohere.api.resources.audio.transcriptions.types.AudioTranscriptionsCreateResponse;\nimport java.io.File;\n\npublic class TranscriptionsPost {\n  public static void main(String[] args) {\n    Cohere cohere = Cohere.builder().clientName(\u0022snippet\u0022).build();\n\n    AudioTranscriptionsCreateResponse response =\n        cohere\n            .audio()\n            .transcriptions()\n            .create(\n                new File(\u0022./sample.wav\u0022),\n                TranscriptionsCreateRequest.builder()\n                    .model(\u0022cohere-transcribe-2.0\u0022)\n                    .language(\u0022en\u0022)\n                    .build());\n\n    System.out.println(response);\n  }\n}\n"
+                "code": "/* (C)2024 */\nimport com.cohere.api.Cohere;\nimport com.cohere.api.resources.audio.transcriptions.requests.TranscriptionsCreateRequest;\nimport com.cohere.api.resources.audio.transcriptions.types.AudioTranscriptionsCreateResponse;\nimport java.io.File;\n\npublic class TranscriptionsPost {\n  public static void main(String[] args) {\n    Cohere cohere = Cohere.builder().clientName(\u0022snippet\u0022).build();\n\n    AudioTranscriptionsCreateResponse response =\n        cohere\n            .audio()\n            .transcriptions()\n            .create(\n                new File(\u0022./sample.wav\u0022),\n                TranscriptionsCreateRequest.builder()\n                    .model(\u0022cohere-transcribe-2.0\u0022)\n                    .language(\u0022auto\u0022)\n                    .build());\n\n    System.out.println(response);\n  }\n}\n"
               },
               {
                 "sdk": "typescript",
                 "name": "Cohere TypeScript SDK",
-                "code": "import { CohereClientV2 } from \u0027cohere-ai\u0027;\nimport fs from \u0027fs\u0027;\n\nconst cohere = new CohereClientV2({});\n\n(async () =\u003E {\n  const fileBuffer = fs.readFileSync(\u0027./sample.wav\u0027);\n  const file = new File([fileBuffer], \u0027sample.wav\u0027);\n\n  const response = await cohere.audio.transcriptions.create(file, {\n    model: \u0027cohere-transcribe-2.0\u0027,\n    language: \u0027en\u0027,\n  });\n\n  console.log(response.text);\n})();\n"
+                "code": "import { CohereClientV2 } from \u0027cohere-ai\u0027;\nimport fs from \u0027fs\u0027;\n\nconst cohere = new CohereClientV2({});\n\n(async () =\u003E {\n  const fileBuffer = fs.readFileSync(\u0027./sample.wav\u0027);\n  const file = new File([fileBuffer], \u0027sample.wav\u0027);\n\n  const response = await cohere.audio.transcriptions.create(file, {\n    model: \u0027cohere-transcribe-2.0\u0027,\n    language: \u0027auto\u0027,\n  });\n\n  console.log(response.text);\n})();\n"
               },
               {
                 "sdk": "curl",
                 "name": "cURL",
-                "code": "curl --request POST \\\n  --url https://api.cohere.com/v2/audio/transcriptions \\\n  --header \u0022Authorization: Bearer $CO_API_KEY\u0022 \\\n  --form model=cohere-transcribe-2.0 \\\n  --form language=en \\\n  --form file=@./sample.wav\n"
+                "code": "curl --request POST \\\n  --url https://api.cohere.com/v2/audio/transcriptions \\\n  --header \u0022Authorization: Bearer $CO_API_KEY\u0022 \\\n  --form model=cohere-transcribe-2.0 \\\n  --form language=auto \\\n  --form file=@./sample.wav\n"
               }
             ]
           }
@@ -15659,10 +15664,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "command-a-03-2025",
               "x-fern-audiences": [
                 "public"
-              ]
+              ],
+              "example": "command-a-03-2025"
             }
           },
           {
@@ -24878,10 +24883,10 @@
             "type": "string",
             "description": "The input text that serves as the starting point for generating the response.\nNote: The prompt will be pre-processed and modified before reaching the model.\n",
             "writeOnly": true,
-            "example": "Please explain to me how LLMs work",
             "x-fern-audiences": [
               "public"
-            ]
+            ],
+            "example": "Please explain to me how LLMs work"
           },
           "model": {
             "type": "string",
@@ -24941,10 +24946,10 @@
             "type": "string",
             "description": "Identifier of a custom preset. A preset is a combination of parameters, such as prompt, temperature etc. You can create presets in the [playground](https://dashboard.cohere.com/playground/generate).\nWhen a preset is specified, the \u0060prompt\u0060 parameter becomes optional, and any included parameters will override the preset\u0027s parameters.\n",
             "writeOnly": true,
-            "example": "my-preset-a58sbd",
             "x-fern-audiences": [
               "public"
-            ]
+            ],
+            "example": "my-preset-a58sbd"
           },
           "end_sequences": {
             "type": "array",
@@ -25237,7 +25242,7 @@
           },
           "language": {
             "type": "string",
-            "description": "The language of the input audio, supplied in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) format.",
+            "description": "The language of the input audio, supplied in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) format. Set to \u0060auto\u0060 to let the model detect the language. \u0060auto\u0060 is only supported by \u0060cohere-transcribe-2.0\u0060, \u0060cohere-transcribe-2.0-nano\u0060, and newer models.",
             "x-fern-audiences": [
               "public"
             ]
@@ -25248,6 +25253,22 @@
             "x-fern-audiences": [
               "public"
             ]
+          },
+          "response_format": {
+            "$ref": "#/components/schemas/CreateTranscriptionFormDataRequestResponseFormat"
+          },
+          "timestamp_granularities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WordItem"
+            },
+            "description": "The timestamp granularities to populate for this transcription. \u0060response_format\u0060 must be set to \u0060verbose_json\u0060 to use timestamp granularities. Only \u0060word\u0060 is supported. Only supported by \u0060cohere-transcribe-2.0\u0060, \u0060cohere-transcribe-2.0-nano\u0060, and newer models.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "transcript_mode": {
+            "$ref": "#/components/schemas/CreateTranscriptionFormDataRequestTranscriptMode"
           },
           "file": {
             "type": "string",
@@ -25264,21 +25285,13 @@
         "x-fern-type-name": "AudioTranscriptionsCreateRequest"
       },
       "CreateTranscription200Response": {
-        "required": [
-          "text"
-        ],
-        "type": "object",
-        "properties": {
-          "text": {
-            "type": "string",
-            "description": "The transcribed text.",
-            "x-fern-audiences": [
-              "public"
-            ]
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateTranscription200ResponseOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CreateTranscription200ResponseOneOf2"
           }
-        },
-        "x-fern-audiences": [
-          "public"
         ],
         "x-fern-type-name": "AudioTranscriptionsCreateResponse"
       },
@@ -25475,11 +25488,11 @@
             "type": "string",
             "description": "The ID of a custom playground preset. You can create presets in the [playground](https://dashboard.cohere.com/playground). If you use a preset, all other parameters become optional, and any included parameters will override the preset\u0027s parameters.",
             "writeOnly": true,
-            "example": "my-preset-a58sbd",
             "deprecated": true,
             "x-fern-audiences": [
               "public"
-            ]
+            ],
+            "example": "my-preset-a58sbd"
           },
           "truncate": {
             "$ref": "#/components/schemas/ClassifyRequestTruncate"
@@ -26018,6 +26031,84 @@
           }
         ]
       },
+      "CreateTranscription200ResponseOneOf1": {
+        "required": [
+          "text",
+          "duration",
+          "language",
+          "segments"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The transcribed text.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "duration": {
+            "type": "number",
+            "description": "The duration of the input audio in seconds.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "description": "The \u0060language\u0060 value from the request, for example \u0060auto\u0060.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateTranscription200ResponseOneOf1SegmentsItem"
+            },
+            "description": "Always an empty list. Segment-level timestamps are not supported.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateTranscription200ResponseOneOf1WordsItem"
+            },
+            "description": "The start and end time of each word. Returned when \u0060timestamp_granularities\u0060 includes \u0060word\u0060.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          }
+        },
+        "description": "Returned when \u0060response_format\u0060 is \u0060verbose_json\u0060.",
+        "x-fern-audiences": [
+          "public"
+        ],
+        "x-fern-type-name": "AudioTranscriptionsCreateVerboseResponse"
+      },
+      "CreateTranscription200ResponseOneOf2": {
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The transcribed text.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Returned when \u0060response_format\u0060 is \u0060json\u0060 or unset.",
+        "x-fern-audiences": [
+          "public"
+        ],
+        "x-fern-type-name": "AudioTranscriptionsCreateJsonResponse"
+      },
       "RerankRequestDocumentsItem": {
         "oneOf": [
           {
@@ -26239,6 +26330,44 @@
         "x-fern-audiences": [
           "public"
         ]
+      },
+      "CreateTranscription200ResponseOneOf1SegmentsItem": {
+        "type": "object"
+      },
+      "CreateTranscription200ResponseOneOf1WordsItem": {
+        "required": [
+          "word",
+          "start",
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "description": "The text of the word.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "description": "The start time of the word in seconds.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          },
+          "end": {
+            "type": "number",
+            "description": "The end time of the word in seconds.",
+            "x-fern-audiences": [
+              "public"
+            ]
+          }
+        },
+        "x-fern-audiences": [
+          "public"
+        ],
+        "x-fern-type-name": "AudioTranscriptionWord"
       },
       "Rerank200ResponseResultsItemDocument": {
         "required": [
@@ -27305,6 +27434,72 @@
             {
               "value": "END",
               "name": "End"
+            }
+          ]
+        }
+      },
+      "CreateTranscriptionFormDataRequestResponseFormat": {
+        "enum": [
+          "json",
+          "verbose_json"
+        ],
+        "type": "string",
+        "description": "The format of the response. \u0060json\u0060 returns only the transcribed text. \u0060verbose_json\u0060 also returns the audio duration, the language, and, when requested with \u0060timestamp_granularities\u0060, word-level timestamps. \u0060verbose_json\u0060 is only supported by \u0060cohere-transcribe-2.0\u0060, \u0060cohere-transcribe-2.0-nano\u0060, and newer models.",
+        "x-fern-audiences": [
+          "public"
+        ],
+        "x-ms-enum": {
+          "name": "CreateTranscriptionFormDataRequestResponseFormat",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "json",
+              "name": "Json"
+            },
+            {
+              "value": "verbose_json",
+              "name": "VerboseJson"
+            }
+          ]
+        }
+      },
+      "WordItem": {
+        "enum": [
+          "word"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "WordItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "word",
+              "name": "Word"
+            }
+          ]
+        }
+      },
+      "CreateTranscriptionFormDataRequestTranscriptMode": {
+        "enum": [
+          "verbatim",
+          "clean"
+        ],
+        "type": "string",
+        "description": "Controls whether disfluencies such as filler words and repetitions are kept. \u0060verbatim\u0060 keeps them, \u0060clean\u0060 removes them. Only supported by \u0060cohere-transcribe-2.0\u0060, \u0060cohere-transcribe-2.0-nano\u0060, and newer models. Earlier models such as \u0060cohere-transcribe-03-2026\u0060 return an error when \u0060clean\u0060 is set.",
+        "x-fern-audiences": [
+          "public"
+        ],
+        "x-ms-enum": {
+          "name": "CreateTranscriptionFormDataRequestTranscriptMode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "verbatim",
+              "name": "Verbatim"
+            },
+            {
+              "value": "clean",
+              "name": "Clean"
             }
           ]
         }
@@ -30050,10 +30245,10 @@
           "type": "string",
           "description": "Time of job creation in RFC3339 format",
           "format": "date-time",
-          "example": "2023-04-28T21:00:56.646257Z",
           "x-fern-audiences": [
             "public"
-          ]
+          ],
+          "example": "2023-04-28T21:00:56.646257Z"
         },
         "embeddings_url": {
           "type": "string",

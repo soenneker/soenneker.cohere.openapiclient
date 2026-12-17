@@ -2,7 +2,7 @@
   "descriptionHash": "DAB761C8CA155934C802B33DAB07B1BE05517B6B23063BE5ED17000D1A51D346092098ACD408352560B4C0FBBEC177B53E8D48D140CAAC7410C663DDC6B096F4",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "CohereOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Cohere.OpenApiClient",
